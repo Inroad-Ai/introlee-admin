@@ -1,8 +1,8 @@
-# Contributing to inroad-admin
+# Contributing to introlee-admin
 
-Thanks for helping out. The shared rules for every Inroad repo (branch flow,
+Thanks for helping out. The shared rules for every IntroLee repo (branch flow,
 commit messages) live in
-[inroad-api's guide](https://github.com/Inroad-Ai/inroad-api/blob/staging/CONTRIBUTING.md).
+[introlee-api's guide](https://github.com/IntroLee-Ai/introlee-api/blob/staging/CONTRIBUTING.md).
 
 - Branch from `main` and open your pull request into `main`, unless a maintainer says otherwise.
 - Keep each pull request to one change. Wait for one approval and a green CI run.

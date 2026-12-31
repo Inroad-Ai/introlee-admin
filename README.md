@@ -1,20 +1,21 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/inroad-logo-dark.png">
-    <img alt="Inroad" src=".github/assets/inroad-logo-light.png" height="56">
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/introlee-logo-dark.png">
+    <img alt="IntroLee" src=".github/assets/introlee-logo-light.png" height="56">
   </picture>
 </p>
 
-<h3 align="center">inroad-admin</h3>
+<h3 align="center">introlee-admin</h3>
 
 <p align="center">
-  The admin panel for Inroad maintainers.
+  The admin panel for IntroLee maintainers.
 </p>
 
 <p align="center">
-  <a href="https://github.com/Inroad-Ai/inroad-docs">Docs</a> ·
-  <a href="https://github.com/Inroad-Ai/inroad-admin/issues">Issues</a> ·
-  <a href="https://github.com/Inroad-Ai/inroad-api/blob/staging/CONTRIBUTING.md">Contributing</a> ·
+  <a href="https://introlee.com">introlee.com</a> ·
+  <a href="https://github.com/IntroLee-Ai/introlee-docs">Docs</a> ·
+  <a href="https://github.com/IntroLee-Ai/introlee-admin/issues">Issues</a> ·
+  <a href="https://github.com/IntroLee-Ai/introlee-api/blob/staging/CONTRIBUTING.md">Contributing</a> ·
   <a href="https://www.devweekends.com/dwosi">DWOSI</a>
 </p>
 
@@ -24,11 +25,11 @@
 </p>
 
 
-The admin panel for Inroad maintainers: user lookup, service health, usage
+The admin panel for IntroLee maintainers: user lookup, service health, usage
 stats and an audit log of admin actions. The app is being built in open pull
 requests; `main` holds only the project files so far.
 
-Inroad is a platform for people job hunting who have decided the job board is
+IntroLee is a platform for people job hunting who have decided the job board is
 a dead end: build a profile once, and the platform finds companies that fit,
 researches each one properly, and drafts outreach that sounds like a real
 person did the homework.
@@ -36,20 +37,20 @@ person did the homework.
 ## How it fits
 
 ```
-inroad-web (Next.js) ──> inroad-api (FastAPI + arq worker) ──> inroad-sourcing (public company data)
-                                     └──> inroad-intelligence (opportunity feed) ──> inroad-sourcing
+introlee-web (Next.js) ──> introlee-api (FastAPI + arq worker) ──> introlee-sourcing (public company data)
+                                     └──> introlee-intelligence (opportunity feed) ──> introlee-sourcing
 ```
 
-- The admin panel talks only to [`inroad-api`](https://github.com/Inroad-Ai/inroad-api), through
+- The admin panel talks only to [`introlee-api`](https://github.com/IntroLee-Ai/introlee-api), through
   its admin routes. It never calls the other services directly.
 - How the services fit together:
-  [system architecture](https://github.com/Inroad-Ai/inroad-docs/blob/main/docs/architecture/overview.md).
+  [system architecture](https://github.com/IntroLee-Ai/introlee-docs/blob/main/docs/architecture/overview.md).
 
 ## Contributing
 
 There is nothing to run on `main` yet. To help shape it, review the open pull requests or start
 with the shared
-[contributing guide](https://github.com/Inroad-Ai/inroad-api/blob/staging/CONTRIBUTING.md).
+[contributing guide](https://github.com/IntroLee-Ai/introlee-api/blob/staging/CONTRIBUTING.md).
 
 ## Security
 
@@ -59,7 +60,7 @@ Report vulnerabilities privately, never in a public issue. See [`SECURITY.md`](S
 
 [MIT](LICENSE).
 
-The Inroad name and logo are not covered by the license: see [TRADEMARKS.md](TRADEMARKS.md). Please read the [Code of Conduct](CODE_OF_CONDUCT.md) before contributing.
+The IntroLee name and logo are not covered by the license: see [TRADEMARKS.md](TRADEMARKS.md). Please read the [Code of Conduct](CODE_OF_CONDUCT.md) before contributing.
 
 ---
 
@@ -73,7 +74,7 @@ The Inroad name and logo are not covered by the license: see [TRADEMARKS.md](TRA
 </p>
 
 <p align="center">
-  <strong>Inroad is part of <a href="https://www.devweekends.com/dwosi">DWOSI</a>, the Dev Weekends Open Source Initiative.</strong><br>
+  <strong>IntroLee is part of <a href="https://www.devweekends.com/dwosi">DWOSI</a>, the Dev Weekends Open Source Initiative.</strong><br>
   DWOSI is an initiative of <a href="https://devweekends.com/">Dev Weekends</a>. Free and open to every contributor.
 </p>
 
