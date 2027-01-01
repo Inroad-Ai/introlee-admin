@@ -11,13 +11,11 @@ const TONES = {
 export function Notice({
   tone = "error",
   boxed = false,
-  size = "sm",
   className = "",
   children,
 }: {
   tone?: keyof typeof TONES;
   boxed?: boolean;
-  size?: "xs" | "sm";
   className?: string;
   children: ReactNode;
 }) {
@@ -25,9 +23,7 @@ export function Notice({
   return (
     <p
       role={tone === "error" ? "alert" : "status"}
-      className={`${size === "xs" ? "text-xs" : "text-sm"} ${text} ${
-        boxed ? `rounded-nest px-3.5 py-2.5 ${box}` : ""
-      } ${className}`}
+      className={`text-sm ${text} ${boxed ? `rounded-nest px-3.5 py-2.5 ${box}` : ""} ${className}`}
     >
       {children}
     </p>

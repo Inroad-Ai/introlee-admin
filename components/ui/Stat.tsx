@@ -1,20 +1,12 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { Badge } from "./Badge";
 import { Card } from "./Card";
-
-export type StatDelta = {
-  percent: number | null | undefined;
-  /** For latency and the like, where a rise is bad news. */
-  lowerIsBetter?: boolean;
-};
 
 export type StatItem = {
   label: string;
   value: ReactNode;
   hint?: ReactNode;
-  delta?: StatDelta;
   href?: string;
 };
 
@@ -23,17 +15,6 @@ const COLUMNS = {
   3: "sm:grid-cols-3",
   4: "grid-cols-2 xl:grid-cols-4",
 } as const;
-
-export function Delta({ percent, lowerIsBetter = false }: StatDelta) {
-  if (percent === null || percent === undefined) return <Badge>No prior data</Badge>;
-  if (percent === 0) return <Badge>No change</Badge>;
-  const better = percent > 0 !== lowerIsBetter;
-  return (
-    <Badge tone={better ? "success" : "rose"}>
-      {percent > 0 ? "▲" : "▼"} {Math.abs(percent).toFixed(1)}%
-    </Badge>
-  );
-}
 
 /** Figures that belong together share one card and one baseline, split by
  * hairlines. Row count must fill the grid: 2, 3, 4 or 8 items. */
@@ -67,12 +48,7 @@ export function StatStrip({
               <span className="block break-words text-3xl font-sans-semibold tabular-nums tracking-heading text-ink">
                 {item.value}
               </span>
-              {item.delta || item.hint ? (
-                <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-faint">
-                  {item.delta ? <Delta {...item.delta} /> : null}
-                  {item.hint}
-                </span>
-              ) : null}
+              {item.hint ? <span className="text-xs text-ink-faint">{item.hint}</span> : null}
             </dd>
           </div>
         ))}

@@ -1,5 +1,4 @@
 import type { Config } from "tailwindcss";
-import plugin from "tailwindcss/plugin";
 
 /** Maps copied token names onto the custom properties in styles/tokens.css. */
 function withOpacity(variable: string) {
@@ -13,7 +12,6 @@ const config: Config = {
       colors: {
         accent: withOpacity("--color-accent"),
         "accent-subtle": withOpacity("--color-accent-subtle"),
-        "accent-line": withOpacity("--color-accent-line"),
         side: withOpacity("--color-side"),
         mist: withOpacity("--color-mist"),
         violet: withOpacity("--color-violet"),
@@ -46,7 +44,6 @@ const config: Config = {
         "monogram-4": withOpacity("--color-monogram-4"),
         "monogram-5": withOpacity("--color-monogram-5"),
         "monogram-6": withOpacity("--color-monogram-6"),
-        "hero-shade": withOpacity("--color-hero-shade"),
         scrim: withOpacity("--color-scrim"),
         line: withOpacity("--color-line"),
         error: withOpacity("--color-error"),
@@ -59,7 +56,6 @@ const config: Config = {
       },
       fontSize: {
         "2xs": ["var(--text-2xs-size)", { lineHeight: "var(--text-2xs-line-height)" }],
-        eyebrow: ["var(--text-eyebrow-size)", { lineHeight: "var(--text-eyebrow-line-height)" }],
         xs: ["var(--text-xs-size)", { lineHeight: "var(--text-xs-line-height)" }],
         sm: ["var(--text-sm-size)", { lineHeight: "var(--text-sm-line-height)" }],
         base: ["var(--text-base-size)", { lineHeight: "var(--text-base-line-height)" }],
@@ -67,18 +63,8 @@ const config: Config = {
         xl: ["var(--text-xl-size)", { lineHeight: "var(--text-xl-line-height)" }],
         "2xl": ["var(--text-2xl-size)", { lineHeight: "var(--text-2xl-line-height)" }],
         "3xl": ["var(--text-3xl-size)", { lineHeight: "var(--text-3xl-line-height)" }],
-        "4xl": ["var(--text-4xl-size)", { lineHeight: "var(--text-4xl-line-height)" }],
-        title: ["var(--text-title-size)", { lineHeight: "var(--text-title-line-height)" }],
-        section: ["var(--text-section-size)", { lineHeight: "var(--text-section-line-height)" }],
-        chapter: ["var(--text-chapter-size)", { lineHeight: "var(--text-chapter-line-height)" }],
-        "chapter-xl": [
-          "var(--text-chapter-xl-size)",
-          { lineHeight: "var(--text-chapter-xl-line-height)" },
-        ],
-        hero: ["var(--text-hero-size)", { lineHeight: "var(--text-hero-line-height)" }],
       },
       fontWeight: {
-        "sans-regular": "var(--font-weight-sans-regular)",
         "sans-medium": "var(--font-weight-sans-medium)",
         "sans-semibold": "var(--font-weight-sans-semibold)",
         "sans-bold": "var(--font-weight-sans-bold)",
@@ -90,17 +76,9 @@ const config: Config = {
         full: "var(--radius-full)",
       },
       spacing: { page: "var(--space-page)" },
-      height: {},
       maxWidth: {
         drawer: "var(--size-drawer)",
       },
-      gridTemplateColumns: {},
-      backgroundColor: {
-        lane: "var(--surface-lane)",
-        panel: "var(--surface-panel)",
-        "panel-chip": "var(--surface-panel-chip)",
-      },
-      transitionProperty: { width: "width", visibility: "visibility" },
       boxShadow: {
         card: "var(--shadow-card)",
         "card-hover": "var(--shadow-card-hover)",
@@ -110,25 +88,15 @@ const config: Config = {
         "amber-hover": "var(--shadow-amber-hover)",
       },
       backgroundImage: {
-        "glow-amber": "radial-gradient(closest-side, var(--glow-amber), transparent 70%)",
         "glow-teal": "radial-gradient(closest-side, var(--glow-teal), transparent 70%)",
         "glow-ember": "radial-gradient(closest-side, var(--glow-ember), transparent 70%)",
       },
       letterSpacing: {
         display: "var(--tracking-display)",
         heading: "var(--tracking-heading)",
-        utility: "var(--tracking-utility)",
       },
-      lineHeight: { display: "var(--leading-display)" },
-      transitionDuration: {
-        fast: "var(--motion-duration-fast)",
-        base: "var(--motion-duration-base)",
-        slow: "var(--motion-duration-slow)",
-      },
-      transitionTimingFunction: {
-        emphasized: "var(--motion-ease-emphasized)",
-        standard: "var(--motion-ease-standard)",
-      },
+      transitionDuration: { fast: "var(--motion-duration-fast)" },
+      transitionTimingFunction: { standard: "var(--motion-ease-standard)" },
       keyframes: {
         "pop-in": {
           "0%": { opacity: "0", transform: "translateY(8px) scale(0.98)" },
@@ -138,20 +106,14 @@ const config: Config = {
           "0%": { transform: "translateX(-100%)" },
           "100%": { transform: "translateX(0)" },
         },
-        "ring-pulse": {
-          "0%, 100%": { boxShadow: "0 0 0 4px rgb(var(--color-signal-amber) / 0.14)" },
-          "50%": { boxShadow: "0 0 0 7px rgb(var(--color-signal-amber) / 0)" },
-        },
       },
       animation: {
         "pop-in": "pop-in var(--motion-duration-fast) var(--motion-ease-emphasized) both",
         "slide-in-left":
           "slide-in-left var(--motion-duration-base) var(--motion-ease-emphasized) both",
-        "ring-pulse": "ring-pulse 1.6s ease-in-out infinite",
       },
     },
   },
-  plugins: [plugin(({ addVariant }) => addVariant("short", "@media (max-height: 760px)"))],
 };
 
 export default config;

@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 
 type Variant = "primary" | "quiet" | "ghost" | "danger";
-type Size = "sm" | "control" | "md" | "lg";
+type Size = "sm" | "control" | "md";
 type IconPosition = "start" | "end";
 
 const VARIANTS: Record<Variant, string> = {
@@ -18,7 +18,6 @@ const SIZES: Record<Size, string> = {
   /* Lines up with dense inputs and IconButton. */
   control: "h-10 gap-2 px-5 text-sm",
   md: "h-11 gap-2 px-5 text-sm",
-  lg: "h-12 gap-2 px-6 text-base",
 };
 
 const BASE_CLASSES =

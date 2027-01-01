@@ -1,14 +1,6 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
-type Variant = "default" | "nested" | "interactive";
 type Padding = "none" | "sm" | "md" | "lg";
-
-const VARIANTS: Record<Variant, string> = {
-  default: "rounded-card bg-surface shadow-card",
-  nested: "rounded-nest bg-surface-raised",
-  interactive:
-    "rounded-card bg-surface shadow-card transition duration-fast ease-standard hover:shadow-card-hover focus-within:shadow-card-hover",
-};
 
 const PADDINGS: Record<Padding, string> = {
   none: "",
@@ -18,23 +10,24 @@ const PADDINGS: Record<Padding, string> = {
 };
 
 interface CardProps extends HTMLAttributes<HTMLElement> {
-  as?: "div" | "section" | "article" | "li";
-  variant?: Variant;
+  as?: "div" | "section";
   padding?: Padding;
   children: ReactNode;
 }
 
-/** The shared soft-elevated surface used across the public product. */
+/** The shared soft-elevated surface. */
 export function Card({
   as: Tag = "div",
-  variant = "default",
   padding = "md",
   className = "",
   children,
   ...props
 }: CardProps) {
   return (
-    <Tag className={`${VARIANTS[variant]} ${PADDINGS[padding]} ${className}`} {...props}>
+    <Tag
+      className={`rounded-card bg-surface shadow-card ${PADDINGS[padding]} ${className}`}
+      {...props}
+    >
       {children}
     </Tag>
   );

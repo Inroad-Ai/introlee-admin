@@ -9,7 +9,7 @@ import type { AdminMe } from "@/lib/types";
 export function AccountCard({ admin }: { admin: AdminMe }) {
   return (
     <div className="flex items-center gap-2.5 border-t border-line px-2.5 pt-3">
-      <Avatar name={admin.email} size="sm" />
+      <Avatar name={admin.email} />
       <div
         className="min-w-0 flex-1"
         title={`Session ends ${formatDateTime(admin.session_expires_at, "UTC")}`}

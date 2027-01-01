@@ -27,18 +27,6 @@ import type {
   AgentUserUsage,
 } from "@/app/(admin)/agent-observability/_lib/types";
 
-export type {
-  AgentCallDetail,
-  AgentCallStatus,
-  AgentCallSummary,
-  AgentFailurePage,
-  AgentGroupBy,
-  AgentRunTree,
-  AgentStepNode,
-  AgentUsage,
-  AgentUserUsage,
-} from "@/app/(admin)/agent-observability/_lib/types";
-
 const RANGE = (from?: string, to?: string) => ({
   from: utcDateBound(from, "start"),
   to: utcDateBound(to, "end"),
