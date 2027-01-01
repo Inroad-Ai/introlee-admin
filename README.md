@@ -13,9 +13,9 @@
 
 <p align="center">
   <a href="https://introlee.com">introlee.com</a> ·
-  <a href="https://github.com/IntroLee-Ai/introlee-docs">Docs</a> ·
-  <a href="https://github.com/IntroLee-Ai/introlee-admin/issues">Issues</a> ·
-  <a href="https://github.com/IntroLee-Ai/introlee-api/blob/staging/CONTRIBUTING.md">Contributing</a> ·
+  <a href="https://github.com/Introlee/introlee-docs">Docs</a> ·
+  <a href="https://github.com/Introlee/introlee-admin/issues">Issues</a> ·
+  <a href="https://github.com/Introlee/introlee-api/blob/staging/CONTRIBUTING.md">Contributing</a> ·
   <a href="https://www.devweekends.com/dwosi">DWOSI</a>
 </p>
 
@@ -41,16 +41,16 @@ introlee-web (Next.js) ──> introlee-api (FastAPI + arq worker) ──> intro
                                      └──> introlee-intelligence (opportunity feed) ──> introlee-sourcing
 ```
 
-- The admin panel talks only to [`introlee-api`](https://github.com/IntroLee-Ai/introlee-api), through
+- The admin panel talks only to [`introlee-api`](https://github.com/Introlee/introlee-api), through
   its admin routes. It never calls the other services directly.
 - How the services fit together:
-  [system architecture](https://github.com/IntroLee-Ai/introlee-docs/blob/main/docs/architecture/overview.md).
+  [system architecture](https://github.com/Introlee/introlee-docs/blob/main/docs/architecture/overview.md).
 
 ## Contributing
 
 There is nothing to run on `main` yet. To help shape it, review the open pull requests or start
 with the shared
-[contributing guide](https://github.com/IntroLee-Ai/introlee-api/blob/staging/CONTRIBUTING.md).
+[contributing guide](https://github.com/Introlee/introlee-api/blob/staging/CONTRIBUTING.md).
 
 ## Security
 
