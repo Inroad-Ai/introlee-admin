@@ -1,0 +1,10 @@
+.next/
+node_modules/
+lib/api/schema.d.ts
+pnpm-lock.yaml
+
+# Shared with the other repos, which do not use Prettier on them.
+.github/workflows/secrets-scan.yml
+CLAUDE.md
+CODE_OF_CONDUCT.md
+README.md
