@@ -1,0 +1,295 @@
+/*
+ * Source of truth for every design token. Nothing else in the codebase
+ * hardcodes a hex, a pixel value, or a font declaration.
+ * Rationale for each value: inroad-docs docs/design/tokens.md.
+ */
+
+/* One white theme. Text and background pairs used by the UI clear WCAG AA
+ * (4.5:1), except ink-faint on surface-raised and selected, which is just
+ * under: use ink-muted there. */
+:root {
+  color-scheme: light;
+
+  /* ---- Color: raw palette ----
+     Values are "R G B" channel triplets, not hex or rgb(). This lets
+     Tailwind classes apply opacity modifiers (e.g. border-ink/15) via
+     rgb(var(--color-x) / <alpha-value>) in tailwind.config.ts. Any raw-CSS
+     usage must wrap the variable the same way: rgb(var(--color-x)). */
+
+  /* ink: text, three steps of emphasis */
+  --color-ink: 28 29 31;
+  --color-ink-muted: 87 93 103;
+  /* The quietest text: meta, hints, placeholders. */
+  --color-ink-faint: 107 114 124;
+
+  /* paper: page background */
+  --color-paper: 255 255 255;
+
+  /* surfaces: panels (surface) and wells inside them (surface-raised) */
+  --color-surface: 255 255 255;
+  --color-surface-raised: 244 245 246;
+
+  /* hairline dividers and panel borders; line-strong for secondary buttons and inputs */
+  --color-line: 232 234 237;
+  --color-line-strong: 223 226 231;
+  /* Borders of text fields and selects: 3:1 against paper and surface (WCAG 1.4.11). */
+  --color-line-control: 133 139 149;
+
+  /* accent: actions, links, focus, progress and the current item */
+  --color-accent: 37 99 235;
+  --color-accent-hover: 29 79 196;
+  --color-accent-subtle: 233 240 255;
+  --color-accent-line: 169 195 251;
+
+  /* the sidebar and table headers, and a selected row */
+  --color-side: 251 251 251;
+  --color-selected: 238 239 241;
+
+  /* Older names for the accent, still used by many components. */
+  --color-signal-amber: var(--color-accent);
+  --color-signal-amber-hover: var(--color-accent-hover);
+  --color-signal-amber-subtle: var(--color-accent-subtle);
+  --color-amber-ink: var(--color-accent-hover);
+  --color-signal-teal: var(--color-accent);
+  --color-signal-teal-hover: var(--color-accent-hover);
+  --color-signal-teal-subtle: var(--color-accent-subtle);
+
+  /* Landing page: the blue sky behind the hero and footer, the pale page
+     below it, and the navy used for large headlines. */
+  --color-sky-deep: 29 78 201;
+  --color-sky: 52 108 238;
+  --color-sky-light: 132 172 250;
+  --color-mist: 244 247 252;
+  --color-night: 15 30 58;
+
+  /* risk */
+  --color-muted-rose: 179 38 30;
+  --color-muted-rose-subtle: 253 236 234;
+
+  /* verified */
+  --color-success: 18 104 58;
+  --color-success-subtle: 230 246 236;
+
+  /* warning */
+  --color-warning: 138 90 0;
+  --color-warning-subtle: 255 243 217;
+
+  /* you told us, connected account */
+  --color-blue: 47 85 151;
+  --color-blue-subtle: 229 235 245;
+  /* inferred by IntroLee */
+  --color-violet: 91 71 150;
+  --color-violet-subtle: 236 232 245;
+
+  /* text and glyphs sitting on an accent fill (the older amber classes) */
+  --color-on-amber: 255 255 255;
+
+  /* Text on an accent or ink fill. */
+  --color-on-ink: 255 255 255;
+
+  /* Fixed white: monogram letters, and the tile behind company logos, which
+     are almost always drawn for a white background. */
+  --color-chalk: 255 255 255;
+
+  /* Company monogram fills; chalk on each clears AA. */
+  --color-monogram-1: 47 95 196;
+  --color-monogram-2: 138 47 158;
+  --color-monogram-3: 12 116 102;
+  --color-monogram-4: 168 72 11;
+  --color-monogram-5: 176 54 44;
+  --color-monogram-6: 76 84 214;
+
+  /* Chart series, always used in this order. Neighbours stay apart for
+     colour-blind readers; some are under 3:1 on white, so a chart always
+     shows its names and figures as text too. */
+  --color-chart-1: var(--color-accent);
+  --color-chart-2: 244 114 48;
+  --color-chart-3: 0 184 148;
+  --color-chart-4: 242 166 0;
+  --color-chart-5: 238 127 172;
+  --color-chart-6: 0 138 23;
+  --color-chart-7: 106 76 226;
+  --color-chart-8: 236 70 71;
+
+  /* modal and drawer backdrop, applied at 50% opacity. */
+  --color-scrim: 28 29 31;
+
+  /* ---- Color: semantic aliases. Reach for these when the choice is about
+     role, not palette family. ---- */
+
+  --color-error: var(--color-muted-rose);
+  --color-error-subtle: var(--color-muted-rose-subtle);
+
+  /* ---- Type ---- */
+
+  /* Inter for text, IBM Plex Mono for data. The --font-* variables on the right
+     are set by next/font in app/layout.tsx. */
+  --font-display:
+    var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Meta: captions and counts. */
+  --text-2xs-size: 0.6875rem;
+  --text-2xs-line-height: 1.4;
+
+  /* Data: sources, timestamps, table headers (.utility-label). */
+  --text-eyebrow-size: 0.65625rem;
+  --text-eyebrow-line-height: 1.4;
+
+  /* Small: dense lists. */
+  --text-xs-size: 0.78125rem;
+  --text-xs-line-height: 1.45;
+
+  /* Body. */
+  --text-sm-size: 0.875rem;
+  --text-sm-line-height: 1.5;
+
+  /* Reading: dossiers and primers. */
+  --text-base-size: 1rem;
+  --text-base-line-height: 1.6;
+
+  --text-lg-size: 1.125rem;
+  --text-lg-line-height: 1.5;
+
+  /* Title 2: insight headlines, dossier sections. */
+  --text-xl-size: 1.375rem;
+  --text-xl-line-height: 1.15;
+
+  --text-2xl-size: 1.75rem;
+  --text-2xl-line-height: 1.15;
+
+  /* Title 1: page titles. */
+  --text-3xl-size: 1.625rem;
+  --text-3xl-line-height: 1.1;
+
+  --text-4xl-size: 2.75rem;
+  --text-4xl-line-height: 1.08;
+
+  /* Display sizes. Title: every page, auth and onboarding heading. Hero: the
+     landing hero, 56px at full width. Section and chapter sizes are kept for
+     landing sections that still use them. */
+  --text-title-size: clamp(1.625rem, 3vw, 1.875rem);
+  --text-title-line-height: 1.1;
+  /* Dashboard page titles: a label for where you are, not a poster. */
+  --text-page-title-size: 1.625rem;
+  --text-page-title-line-height: 1.1;
+
+  --text-section-size: clamp(1.75rem, 3vw, 2.125rem);
+  --text-section-line-height: 1.1;
+
+  --text-chapter-size: clamp(1.75rem, 3vw, 2.125rem);
+  --text-chapter-line-height: 1.1;
+
+  --text-chapter-xl-size: clamp(3rem, 8vw, 5rem);
+  --text-chapter-xl-line-height: 1;
+
+  --text-hero-size: clamp(2.5rem, 5vw, 3.5rem);
+  --text-hero-line-height: 1.04;
+
+  --tracking-display: -0.015em;
+  --tracking-heading: -0.01em;
+  --tracking-utility: 0.04em;
+  --leading-display: 1.1;
+
+  --font-weight-sans-regular: 400;
+  --font-weight-sans-medium: 500;
+  --font-weight-sans-semibold: 600;
+  --font-weight-sans-bold: 700;
+
+  /* ---- Spacing and layout ---- */
+  /* Tailwind's default 4px scale covers spacing. These are the fixed sizes
+     and grid templates components reference by name. */
+
+  /* Page side gutter: 20px on a 360px phone, growing to 40px on wide screens. */
+  --space-page: clamp(1.25rem, 3vw, 2.5rem);
+
+  --size-chart: 17rem; /* Overview chart canvases */
+  --size-console: 37.5rem; /* landing Ask console body */
+  --size-map: 37.5rem; /* Market map blocks */
+  --size-wall: 40rem; /* landing testimonial wall */
+  --size-story-track: 700vh; /* scroll length of the pinned story: about one screen per chapter */
+  --size-bleed: 160vw; /* glows wider than the viewport so their edges never show */
+  --size-bubble: 88%; /* console message bubbles */
+  --size-drawer: 85vw;
+  --size-panel: 36rem; /* right-hand editing panel */
+  --size-reading: 42.5rem; /* reading column: dossiers and primers */
+  --size-rail: 16rem; /* app navigation rail */
+  --size-topbar: 3.75rem; /* app top bar */
+  /* Where something that stays put comes to rest. The page and a side panel each set their own,
+     so it is never under a header. */
+  --sticky-top: 0px;
+  /* Room above a part of the page that a link scrolls to. The page itself already leaves room
+     for its top bar (scroll-padding in globals.css); a side panel sets its own. */
+  --scroll-gap: 0px;
+  --space-gutter: 1.25rem; /* side margin of a page on a phone or tablet */
+  --space-safe: env(safe-area-inset-bottom, 0px); /* room a phone's home bar needs */
+  --size-tabbar: calc(4rem + var(--space-safe)); /* bottom bar on a phone */
+  --size-over-tabbar: calc(var(--size-tabbar) + 2rem); /* clear of its raised button */
+  /* Dashboard content width: fills a laptop, stays readable on a wide monitor. */
+  --size-page: 78.75rem;
+  --size-popover: calc(100vw - 1.5rem);
+
+  --grid-main-aside: minmax(0, 1fr) 17rem;
+  --grid-weight: minmax(0, 1fr) minmax(0, 1.3fr) 7rem; /* How we choose: name, slider, word */
+  --grid-weight-phone: minmax(0, 1fr) auto;
+  --grid-lead: minmax(0, 1.24fr) minmax(0, 1fr); /* Meet people home: the card and its side */
+  --grid-main-side: minmax(0, 1fr) 19.75rem;
+  /* The soft blue light behind the drawing of how you are connected. */
+  --gradient-glow: radial-gradient(
+    circle at 50% 48%,
+    rgb(var(--color-accent-subtle)) 0,
+    rgb(var(--color-surface)) 55%
+  );
+  --grid-footer: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+  --grid-console: 14.5rem minmax(0, 1fr);
+  --grid-story: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  --grid-story-rows: auto minmax(0, 1fr);
+  --grid-label-value: 4.5rem minmax(0, 1fr);
+  --grid-label-value-wide: 5.5rem minmax(0, 1fr);
+  --grid-sources: 1.5rem minmax(0, 1fr) auto;
+  --grid-sources-wide: 2rem minmax(0, 1fr) auto 6rem;
+  --grid-meter: 6rem minmax(0, 1fr) 2rem;
+  --grid-bars: minmax(5rem, 8rem) minmax(0, 1fr); /* a bar chart: name, bar */
+  --grid-checklist: 4.5rem minmax(0, 1fr) auto;
+  /* The stage columns reach down the page, as tall as the window allows. */
+  --height-board: max(36rem, calc(100vh - 18rem));
+  --grid-board: minmax(0, 1.12fr) minmax(0, 1fr) repeat(3, minmax(0, 1.12fr)); /* Meet people: five stages */
+  --grid-call: minmax(0, 1fr) 20rem; /* a call: the page and its side column */
+  --grid-reply: 25rem minmax(0, 1fr); /* a conversation: their words, your answer */
+  --grid-setup: minmax(0, 1fr) 22.5rem; /* setup: the questions and what they change */
+  --grid-setup-flip: 17rem minmax(0, 1fr); /* setup step 1: where we looked, then the card */
+
+  /* ---- Border radius ---- */
+  /* Chips 7px, controls 9 to 10px, panels 14px, pills full. */
+
+  --radius-chip: 7px;
+  --radius-sm: 9px;
+  --radius-md: 10px;
+  --radius-nest: 10px;
+  --radius-card: 14px;
+  --radius-full: 999px;
+
+  /* ---- Elevation ----
+     Thin borders, drawn as a 1px ring so they never shift layout. Larger
+     shadows are for things that float: menus, drawers and dialogs. */
+
+  --shadow-sm: 0 1px 2px rgb(28 40 64 / 0.06);
+  --shadow-card: 0 0 0 1px rgb(var(--color-line)), var(--shadow-sm);
+  --shadow-card-hover: 0 0 0 1px rgb(var(--color-line-strong));
+  --shadow-pop:
+    0 0 0 1px rgb(var(--color-line)), 0 10px 32px -8px rgb(28 40 64 / 0.22),
+    0 2px 6px rgb(28 40 64 / 0.08);
+  --shadow-nest: 0 0 0 1px rgb(var(--color-line));
+
+  /* ---- Motion ---- */
+  /* Motion is restrained and communicates a change in state or hierarchy.
+     The matching TypeScript values live in lib/landing-motion.ts because
+     Framer Motion transitions are JavaScript objects. */
+
+  --motion-duration-fast: 160ms;
+  --motion-duration-base: 360ms;
+  --motion-duration-slow: 640ms;
+  --motion-ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -26,8 +26,7 @@
 
 
 The admin panel for IntroLee maintainers: user lookup, service health, usage
-stats and an audit log of admin actions. The app is being built in open pull
-requests; `main` holds only the project files so far.
+stats, agent observability and an audit log of admin actions.
 
 IntroLee is a platform for people job hunting who have decided the job board is
 a dead end: build a profile once, and the platform finds companies that fit,
@@ -46,10 +45,53 @@ introlee-web (Next.js) ──> introlee-api (FastAPI + arq worker) ──> intro
 - How the services fit together:
   [system architecture](https://github.com/Introlee/introlee-docs/blob/main/docs/architecture/overview.md).
 
+## Run it
+
+You need Node 22.18 or newer, pnpm 11.9.0, and a running admin API from
+[`introlee-api`](https://github.com/Introlee/introlee-api) with at least one admin
+account. That repo's README explains both.
+
+```bash
+cp .env.example .env.local   # then fill in INROAD_ADMIN_JWT_SECRET
+pnpm install --frozen-lockfile
+pnpm dev                     # http://127.0.0.1:3001
+```
+
+Use `pnpm build` and `pnpm start` for anything other people can reach. The
+development server adds debugging data to its pages.
+
+## Configure it
+
+All values are read on the server. None may start with `NEXT_PUBLIC_`.
+
+| Name | Needed | What it is |
+| --- | --- | --- |
+| `INROAD_ADMIN_API_URL` | yes | Address of the admin API |
+| `INROAD_ADMIN_APP_URL` | yes | Address of this app, the same value as in the API. Must be `https` outside `local` |
+| `INROAD_ADMIN_JWT_SECRET` | yes | The API's admin session secret, at least 32 characters. Do not reuse another secret |
+| `INROAD_ADMIN_ENV_LABEL` | yes | `local`, `staging` or `production`, shown in the header |
+| `SENTRY_DSN` | no | Turns on error reports, sent without request or user data |
+
+## Check it
+
+```bash
+pnpm format:check
+pnpm typecheck
+pnpm test
+pnpm lint
+pnpm build
+python3 scripts/detect-malware.py
+```
+
+`pnpm check-tokens` compares `styles/tokens.css` with a checkout of `introlee-web`
+next to this one. After an admin API change, run `pnpm generate-api-client` and
+commit `lib/api/schema.d.ts`.
+
+[docs/admin-ui.md](docs/admin-ui.md) lists the pages and the shared parts they use.
+
 ## Contributing
 
-There is nothing to run on `main` yet. To help shape it, review the open pull requests or start
-with the shared
+Start with [CONTRIBUTING.md](CONTRIBUTING.md) and the shared
 [contributing guide](https://github.com/Introlee/introlee-api/blob/staging/CONTRIBUTING.md).
 
 ## Security
