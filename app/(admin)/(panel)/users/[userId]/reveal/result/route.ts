@@ -59,6 +59,7 @@ export async function POST(request: NextRequest, context: { params: Promise<{ us
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Revealed details</title>
+<link rel="icon" href="/icon.svg">
 <style>body{font-family:system-ui,sans-serif;max-width:36rem;margin:3rem auto;padding:0 1rem}dt{font-size:.8rem;opacity:.7}dd{margin:0 0 1rem;word-break:break-all}</style>
 </head>
 <body>

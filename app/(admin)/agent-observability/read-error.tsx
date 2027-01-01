@@ -2,6 +2,7 @@ import { notFound, redirect } from "next/navigation";
 
 import {
   AccessDenied,
+  AgentRecordOff,
   AgentRecordUnavailable,
   InvalidFilter,
   ServiceUnavailable,
@@ -16,6 +17,7 @@ export function readError(error: unknown, retryHref: string) {
   if (error.status === 403) return <AccessDenied />;
   if (error.status === 404) notFound();
   if (error.status === 422) return <InvalidFilter resetHref={retryHref} />;
+  if (error.status === 501) return <AgentRecordOff />;
   if (error.status === 504) return <AgentRecordUnavailable retryHref={retryHref} />;
   if (error.status === 502 || error.status === 503) {
     return <ServiceUnavailable service="Agents" retryHref={retryHref} />;

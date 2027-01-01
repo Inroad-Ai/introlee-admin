@@ -161,3 +161,14 @@ export function AgentRecordUnavailable({ retryHref }: { retryHref: string }) {
     />
   );
 }
+
+/** The agents service is up but keeps no record: LANGSMITH_ENABLED is off there. */
+export function AgentRecordOff() {
+  return (
+    <StateCard
+      icon={<SlidersIcon className="h-5 w-5" />}
+      title="Agent recording is off"
+      description="The agents service is running, but it does not record its work in this environment. Turn on LangSmith in its settings to see runs here."
+    />
+  );
+}
