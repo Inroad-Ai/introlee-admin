@@ -88,33 +88,4 @@ export function offeredTools(value: unknown): OfferedTool[] {
   });
 }
 
-export function excerpt(text: string, length = 180): string {
-  const flat = text.replace(/\s+/g, " ").trim();
-  return flat.length > length ? `${flat.slice(0, length - 1)}…` : flat;
-}
-
-/** Short plain-text summary of any value, for run and step inputs. */
-export function plainSummary(value: unknown, length = 220): string {
-  if (value === null || value === undefined) return "";
-  if (typeof value === "string") return excerpt(value, length);
-  if (typeof value === "number" || typeof value === "boolean") return String(value);
-  if (Array.isArray(value)) {
-    return excerpt(value.map((item) => plainSummary(item, 60)).join(" · "), length);
-  }
-  if (isRecord(value)) {
-    for (const key of ["message", "text", "goal", "query", "content", "summary", "answer"]) {
-      if (typeof value[key] === "string" && value[key])
-        return excerpt(value[key] as string, length);
-    }
-    return excerpt(
-      Object.entries(value)
-        .slice(0, 4)
-        .map(([key, item]) => `${key}: ${plainSummary(item, 40)}`)
-        .join(" · "),
-      length,
-    );
-  }
-  return "";
-}
-
 export { isRecord };

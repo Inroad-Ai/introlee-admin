@@ -1,4 +1,5 @@
 import { DaysTabs } from "@/app/(admin)/(panel)/_components/DaysTabs";
+import { PeerNotice } from "@/app/(admin)/(panel)/_components/Peer";
 import { panelError } from "@/app/(admin)/(panel)/_components/read";
 import { RunsNav } from "@/app/(admin)/(panel)/_components/RunsNav";
 import { When } from "@/app/(admin)/(panel)/_components/Values";
@@ -6,10 +7,13 @@ import { panelGet, requireToken } from "@/app/(admin)/(panel)/_lib/api";
 import { count, short, words } from "@/app/(admin)/(panel)/_lib/format";
 import { days } from "@/app/(admin)/(panel)/_lib/reasons";
 import { EmptyReadState } from "@/components/composed/ReadState";
+import { AdminApiError } from "@/lib/api/admin";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Panel } from "@/components/ui/Panel";
 import { CellLink, Table, Td, Th, Tr } from "@/components/ui/Table";
 import { hrefWith } from "@/lib/hrefs";
+
+import { jobKey, scheduleWords } from "../jobs/_schedule";
 
 const PATH = "/runs/failures";
 
@@ -22,7 +26,15 @@ export default async function FailuresPage({
   const token = await requireToken();
   const range = days(search.days);
   try {
-    const data = await panelGet(token, "/admin/panel/failures", { query: { days: range } });
+    const [data, scheduled] = await Promise.all([
+      panelGet(token, "/admin/panel/failures", { query: { days: range } }),
+      panelGet(token, "/admin/panel/scheduled-jobs").catch((error: unknown) => {
+        if (error instanceof AdminApiError && [401, 403].includes(error.status)) throw error;
+        // A schedule-history outage must not hide successfully read run failures.
+        return null;
+      }),
+    ]);
+    const late = scheduled?.jobs.filter((job) => job.late) ?? [];
     return (
       <>
         <PageHeader
@@ -32,6 +44,66 @@ export default async function FailuresPage({
         />
         <div className="space-y-6">
           <RunsNav active={PATH} />
+          <Panel
+            flush
+            title="Late scheduled jobs"
+            description="Jobs that missed their expected start and grace period."
+          >
+            {scheduled ? (
+              <div className="px-5 pb-3">
+                <PeerNotice peers={scheduled.peers} />
+              </div>
+            ) : null}
+            {late.length ? (
+              <Table
+                caption="Late scheduled jobs"
+                head={
+                  <>
+                    <Th>Job</Th>
+                    <Th>Service</Th>
+                    <Th>Schedule</Th>
+                    <Th>Expected start</Th>
+                    <Th>Reason</Th>
+                  </>
+                }
+              >
+                {late.map((job) => (
+                  <Tr key={jobKey(job)}>
+                    <Td>
+                      <CellLink href={hrefWith("/runs/jobs", {}, { job: jobKey(job) })}>
+                        {job.label}
+                      </CellLink>
+                    </Td>
+                    <Td muted>{words(job.service.replace("inroad-", ""))}</Td>
+                    <Td>{scheduleWords(job.schedule)}</Td>
+                    <Td>
+                      <When at={job.expected_run_at} />
+                    </Td>
+                    <Td muted>{job.reason}</Td>
+                  </Tr>
+                ))}
+              </Table>
+            ) : (
+              <EmptyReadState
+                resource="late scheduled jobs"
+                title={
+                  scheduled &&
+                  !scheduled.jobs.some((job) => job.status === "no_data") &&
+                  scheduled.peers.every((peer) => peer.state === "ok")
+                    ? "No scheduled jobs are late"
+                    : "Scheduled job status is incomplete"
+                }
+                description={
+                  scheduled
+                    ? scheduled.peers.some((peer) => peer.state !== "ok") ||
+                      scheduled.jobs.some((job) => job.status === "no_data")
+                      ? "No late jobs were reported by available services. Some job status is unavailable."
+                      : "No scheduled job is currently late."
+                    : "Scheduled job status is unavailable. Run failures below are still available."
+                }
+              />
+            )}
+          </Panel>
           <Panel flush title="Run failures">
             {data.groups.length === 0 ? (
               <EmptyReadState resource="failures" description="No run failed in this time range." />

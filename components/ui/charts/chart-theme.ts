@@ -10,6 +10,16 @@ export const CHART_COLOR = {
   teal: "rgb(var(--color-signal-teal))",
   tealSoft: "rgb(var(--color-signal-teal) / 0.4)",
   rose: "rgb(var(--color-muted-rose))",
+  // Beside rose, for how work ended: these stay apart for colour-blind readers.
+  good: "rgb(var(--color-chart-3))",
+  caution: "rgb(var(--color-chart-4))",
+  // For things with no meaning of their own, such as providers. Used in this order.
+  series1: "rgb(var(--color-chart-1))",
+  series2: "rgb(var(--color-chart-2))",
+  series3: "rgb(var(--color-chart-3))",
+  series4: "rgb(var(--color-chart-4))",
+  series5: "rgb(var(--color-chart-5))",
+  series6: "rgb(var(--color-chart-6))",
 } as const;
 
 export type ChartColor = keyof typeof CHART_COLOR;

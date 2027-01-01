@@ -172,3 +172,18 @@ export function AgentRecordOff() {
     />
   );
 }
+
+/** One panel's data is missing while the rest of the page is fine. */
+export function PanelUnavailable({ service }: { service: string }) {
+  return (
+    <div className="flex flex-1 items-start gap-3 rounded-nest bg-warning-subtle p-4 text-sm">
+      <span className="mt-0.5 text-warning">
+        <AlertCircleIcon />
+      </span>
+      <p className="text-ink-muted">
+        <span className="font-sans-semibold text-warning">{service} data is unavailable.</span> The
+        rest of this page is current. Check system health.
+      </p>
+    </div>
+  );
+}

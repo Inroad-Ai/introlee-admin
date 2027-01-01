@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { ActionForm } from "@/app/(admin)/(panel)/_components/ActionForm";
 import { Flash } from "@/app/(admin)/(panel)/_components/Flash";
+import { RunInput, RunOutput } from "@/app/(admin)/(panel)/_components/RunResult";
 import { panelError } from "@/app/(admin)/(panel)/_components/read";
 import { Facts, Pairs, When } from "@/app/(admin)/(panel)/_components/Values";
 import { currentAdmin, panelGet, requireToken, type Schemas } from "@/app/(admin)/(panel)/_lib/api";
@@ -53,7 +54,7 @@ export default async function RunPage({
   searchParams,
 }: {
   params: Promise<{ runId: string }>;
-  searchParams: Promise<{ done?: string; error?: string; operation?: string }>;
+  searchParams: Promise<{ show?: string; done?: string; error?: string; operation?: string }>;
 }) {
   const [{ runId }, search] = await Promise.all([params, searchParams]);
   const token = await requireToken();
@@ -72,11 +73,66 @@ export default async function RunPage({
           title={`${words(run.kind)} run`}
           description={run.subject}
           back={{ href: "/runs", label: "Runs" }}
-          actions={<StatusBadge status={run.status} />}
+          actions={
+            run.error_code === "stopped" ? (
+              <StatusBadge status="paused" label="Stopped by the person" />
+            ) : (
+              <StatusBadge status={run.status} />
+            )
+          }
         />
         <div className="space-y-6">
           <Flash search={search} />
-          <Panel title="Facts">
+          {run.error_code !== "stopped" && (data.error || run.error_code) ? (
+            <Notice tone="error" boxed>
+              {run.error_code ? `${run.error_code}: ` : ""}
+              {data.error ?? "No error text recorded."}
+            </Notice>
+          ) : null}
+          <RunInput facts={data.input} note={data.input_note} />
+          <RunOutput output={data.output} run={run} path={path} show={search.show} />
+          <Panel
+            title="All sources"
+            description={`${evidence.sources.length} pages this run read or relied on.`}
+          >
+            {evidence.sources.length + evidence.checks.length === 0 ? (
+              <EmptyState>None recorded.</EmptyState>
+            ) : (
+              <details>
+                <summary className="cursor-pointer text-sm text-signal-teal hover:underline">
+                  Show every page and check
+                </summary>
+                <div className="mt-4 grid gap-6 lg:grid-cols-2">
+                  <section aria-label="Pages">
+                    <h3 className="mb-2 text-sm font-sans-semibold">Pages</h3>
+                    <Evidence items={evidence.sources} />
+                  </section>
+                  <section aria-label="Checks">
+                    <h3 className="mb-2 text-sm font-sans-semibold">Checks</h3>
+                    <Evidence items={evidence.checks} />
+                  </section>
+                </div>
+              </details>
+            )}
+          </Panel>
+          {data.retryable ? (
+            can(admin.permissions, "runs.retry") ? (
+              <Panel title="Retry">
+                <ActionForm
+                  path={`/admin/panel/runs/${run.id}/retry`}
+                  back={path}
+                  label="Retry run"
+                  description="Starts a new run with the same inputs."
+                  fields={{ expected_status: "failed", idempotency_key: crypto.randomUUID() }}
+                />
+              </Panel>
+            ) : null
+          ) : data.retry_blocked_reason ? (
+            <Notice tone="neutral" boxed>
+              Retry is not available: {data.retry_blocked_reason}
+            </Notice>
+          ) : null}
+          <Panel title="Run details">
             <Facts
               rows={[
                 ["Run id", run.id],
@@ -103,14 +159,13 @@ export default async function RunPage({
                   ) : null,
                 ],
                 ["Journey", data.journey ? words(data.journey) : null],
-                ["Outcome", words(run.outcome)],
+                ["Outcome", run.error_code === "stopped" ? "Stopped" : words(run.outcome)],
                 ["Handed off to", run.handed_off_to],
                 ["Created", <When key="created" at={run.created_at} />],
                 ["Queued", <When key="queued" at={run.enqueued_at} />],
                 ["Started", <When key="started" at={run.started_at} />],
                 ["Finished", <When key="finished" at={run.finished_at} />],
                 ["Took", millis(run.duration_ms)],
-                ["Inputs given", data.params_keys.map(words).join(", ") || "None"],
                 [
                   "Agent run",
                   data.agent_job_id ? (
@@ -126,29 +181,6 @@ export default async function RunPage({
               ]}
             />
           </Panel>
-          {data.error || run.error_code ? (
-            <Notice tone="error" boxed>
-              {run.error_code ? `${run.error_code}: ` : ""}
-              {data.error ?? "No error text recorded."}
-            </Notice>
-          ) : null}
-          {data.retryable ? (
-            can(admin.permissions, "runs.retry") ? (
-              <Panel title="Retry">
-                <ActionForm
-                  path={`/admin/panel/runs/${run.id}/retry`}
-                  back={path}
-                  label="Retry run"
-                  description="Starts a new run with the same inputs."
-                  fields={{ expected_status: "failed", idempotency_key: crypto.randomUUID() }}
-                />
-              </Panel>
-            ) : null
-          ) : data.retry_blocked_reason ? (
-            <Notice tone="neutral" boxed>
-              Retry is not available: {data.retry_blocked_reason}
-            </Notice>
-          ) : null}
           <Panel flush title="Steps">
             {data.steps.length === 0 ? (
               <EmptyState className="px-5 pb-5">No steps recorded.</EmptyState>
@@ -220,14 +252,6 @@ export default async function RunPage({
               </Table>
             )}
           </Panel>
-          <div className="grid gap-6 lg:grid-cols-2">
-            <Panel title="Sources">
-              <Evidence items={evidence.sources} />
-            </Panel>
-            <Panel title="Checks">
-              <Evidence items={evidence.checks} />
-            </Panel>
-          </div>
           <Panel flush title="Related jobs">
             {evidence.related_jobs.length === 0 ? (
               <EmptyState className="px-5 pb-5">No background jobs linked.</EmptyState>
