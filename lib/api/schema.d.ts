@@ -362,7 +362,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Google Start */
+        /**
+         * Google Start
+         * @description `browser` is the SHA-256 of a key the admin app keeps in a cookie. The
+         *     login code at the end of the sign-in works only with that key, so a link
+         *     cannot sign one person's browser in to another's account.
+         */
         get: operations["google_start_admin_auth_google_start_get"];
         put?: never;
         post?: never;
@@ -8656,6 +8661,8 @@ export interface components {
         EvidenceStatus: "ready" | "thin" | "needs_context";
         /** ExchangeLoginCodeRequest */
         ExchangeLoginCodeRequest: {
+            /** Browser Key */
+            browser_key: string;
             /** Code */
             code: string;
         };
@@ -16954,7 +16961,9 @@ export interface operations {
     };
     google_start_admin_auth_google_start_get: {
         parameters: {
-            query?: never;
+            query: {
+                browser: string;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -16968,6 +16977,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

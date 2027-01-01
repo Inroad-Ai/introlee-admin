@@ -72,6 +72,11 @@ All values are read on the server. None may start with `NEXT_PUBLIC_`.
 | `INROAD_ADMIN_ENV_LABEL` | yes | `local`, `staging` or `production`, shown in the header |
 | `SENTRY_DSN` | no | Turns on error reports, sent without request or user data |
 
+Sign in at the address in `INROAD_ADMIN_APP_URL`: a sign-in only finishes in the browser,
+and on the host, where it started. `/api/auth/google` keeps a random key in a ten-minute
+cookie and sends the API its SHA-256 digest; `/auth/callback` sends the key back with the
+one-time login code, then clears the cookie.
+
 ## Check it
 
 ```bash
