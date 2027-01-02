@@ -2,7 +2,7 @@ import type { AgentStepNode } from "@/app/(admin)/agent-observability/_lib/types
 import { humanize } from "@/lib/format";
 
 const FEATURES: Record<string, string> = {
-  chat_turn: "Ask IntroLee reply",
+  chat_turn: "Ask Introlee reply",
   chat_summary: "Chat summary",
   goal_run: "Goal plan",
   daily_review: "Daily review",

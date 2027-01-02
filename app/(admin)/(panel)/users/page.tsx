@@ -30,7 +30,7 @@ export default async function UsersPage({
       <>
         <PageHeader
           title="People"
-          description="Who uses IntroLee and what did IntroLee do for each of them?"
+          description="Who uses Introlee and what did Introlee do for each of them?"
         />
         <Panel flush title="People">
           <FilterBar pathname={PATH} search={search} labels={{ q: "Search" }}>

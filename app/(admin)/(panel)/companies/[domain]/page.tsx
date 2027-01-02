@@ -61,7 +61,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ domain
         />
         <div className="space-y-6">
           <PeerNotice peers={[data.peer]} />
-          <Panel title="In IntroLee" description="What this service holds itself.">
+          <Panel title="In Introlee" description="What this service holds itself.">
             <Facts
               rows={[
                 ["Goals affected", count(data.affected_goals)],

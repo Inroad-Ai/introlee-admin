@@ -31,7 +31,7 @@ export function Logo({
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       {mark}
       <span className="font-display text-xl font-sans-bold leading-none tracking-heading text-ink">
-        IntroLee
+        Introlee
       </span>
     </span>
   );

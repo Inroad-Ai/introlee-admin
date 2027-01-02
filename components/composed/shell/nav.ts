@@ -31,7 +31,7 @@ const SECTIONS: NavSection[] = [
       {
         href: "/overview",
         label: "Overview",
-        hint: "Is IntroLee healthy right now, and what needs a person?",
+        hint: "Is Introlee healthy right now, and what needs a person?",
         icon: GridIcon,
         permission: "stats.read",
       },
@@ -50,7 +50,7 @@ const SECTIONS: NavSection[] = [
       {
         href: "/users",
         label: "People",
-        hint: "Who uses IntroLee and what did IntroLee do for each of them?",
+        hint: "Who uses Introlee and what did Introlee do for each of them?",
         icon: UsersIcon,
         permission: "users.read",
       },
@@ -64,7 +64,7 @@ const SECTIONS: NavSection[] = [
       {
         href: "/outreach",
         label: "Messages and sending",
-        hint: "What did IntroLee write and send?",
+        hint: "What did Introlee write and send?",
         icon: SendIcon,
         permission: "users.read",
       },
@@ -116,7 +116,7 @@ const SECTIONS: NavSection[] = [
       {
         href: "/companies",
         label: "Companies",
-        hint: "What does IntroLee know about a company?",
+        hint: "What does Introlee know about a company?",
         icon: BuildingIcon,
         permission: "companies.read",
       },

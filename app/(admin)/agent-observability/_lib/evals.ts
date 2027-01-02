@@ -11,7 +11,7 @@ const KINDS: Record<string, string> = {
   planner: "Planner",
   live_scenarios: "Live scenarios",
   live_journeys: "Live journeys",
-  ask_judge: "Ask IntroLee judge",
+  ask_judge: "Ask Introlee judge",
 };
 
 export function evalKindLabel(kind: string): string {

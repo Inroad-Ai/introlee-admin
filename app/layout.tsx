@@ -14,8 +14,8 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "IntroLee Admin",
-  description: "Private IntroLee operations console",
+  title: "Introlee Admin",
+  description: "Private Introlee operations console",
   robots: { index: false, follow: false },
 };
 

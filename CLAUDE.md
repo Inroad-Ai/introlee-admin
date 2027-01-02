@@ -1,6 +1,6 @@
 # introlee-admin
 
-The admin panel for IntroLee maintainers: user lookup, service health, usage stats and an audit log of admin actions. It is a thin UI. It holds no business logic, no database access and no permission decisions.
+The admin panel for Introlee maintainers: user lookup, service health, usage stats and an audit log of admin actions. It is a thin UI. It holds no business logic, no database access and no permission decisions.
 
 **Status: scaffold.** `main` holds only README, LICENSE, SECURITY and policy files. The app below comes from an unmerged contributor branch (Next.js 15 App Router, React 19, TypeScript, Tailwind, pnpm). Treat that stack as the intended one, not as shipped code. The admin routes it calls (`/admin/...` in `introlee-api`) **do not exist yet**: no admin router is present in `introlee-api`. Do not invent endpoints; the API's OpenAPI output is the contract. See introlee-docs `docs/architecture/services/admin.md`.
 

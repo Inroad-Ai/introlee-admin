@@ -1,6 +1,6 @@
 # Contributing to introlee-admin
 
-Thanks for helping out. The shared rules for every IntroLee repo (branch flow,
+Thanks for helping out. The shared rules for every Introlee repo (branch flow,
 commit messages) live in
 [introlee-api's guide](https://github.com/Introlee/introlee-api/blob/staging/CONTRIBUTING.md).
 

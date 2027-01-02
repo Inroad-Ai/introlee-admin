@@ -78,7 +78,7 @@ export default async function OverviewPage({
       <>
         <PageHeader
           title="Overview"
-          description="Is IntroLee healthy right now, and what needs a person?"
+          description="Is Introlee healthy right now, and what needs a person?"
           actions={<DaysTabs pathname={PATH} search={search} value={range} />}
         />
         <div className="space-y-5">
@@ -176,7 +176,7 @@ export default async function OverviewPage({
                 emptyMessage="No daily Olostep quota usage recorded in this range."
               />
               <p className="mt-3 text-xs text-ink-faint">
-                The current feed does not separate people from IntroLee jobs or report the remaining
+                The current feed does not separate people from Introlee jobs or report the remaining
                 balance.
               </p>
             </Panel>
