@@ -7,7 +7,7 @@ export function ShellBrand({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <Link
       href="/overview"
-      aria-label="IntroLee Admin, overview"
+      aria-label="Introlee Admin, overview"
       onClick={onNavigate}
       className="inline-flex items-center gap-2.5"
     >

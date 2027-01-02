@@ -1,14 +1,14 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/assets/introlee-logo-dark.png">
-    <img alt="IntroLee" src=".github/assets/introlee-logo-light.png" height="56">
+    <img alt="Introlee" src=".github/assets/introlee-logo-light.png" height="56">
   </picture>
 </p>
 
 <h3 align="center">introlee-admin</h3>
 
 <p align="center">
-  The admin panel for IntroLee maintainers.
+  The admin panel for Introlee maintainers.
 </p>
 
 <p align="center">
@@ -25,10 +25,10 @@
 </p>
 
 
-The admin panel for IntroLee maintainers: user lookup, service health, usage
+The admin panel for Introlee maintainers: user lookup, service health, usage
 stats, agent observability and an audit log of admin actions.
 
-IntroLee is a platform for people job hunting who have decided the job board is
+Introlee is a platform for people job hunting who have decided the job board is
 a dead end: build a profile once, and the platform finds companies that fit,
 researches each one properly, and drafts outreach that sounds like a real
 person did the homework.
@@ -107,7 +107,7 @@ Report vulnerabilities privately, never in a public issue. See [`SECURITY.md`](S
 
 [MIT](LICENSE).
 
-The IntroLee name and logo are not covered by the license: see [TRADEMARKS.md](TRADEMARKS.md). Please read the [Code of Conduct](CODE_OF_CONDUCT.md) before contributing.
+The Introlee name and logo are not covered by the license: see [TRADEMARKS.md](TRADEMARKS.md). Please read the [Code of Conduct](CODE_OF_CONDUCT.md) before contributing.
 
 ---
 
@@ -121,7 +121,7 @@ The IntroLee name and logo are not covered by the license: see [TRADEMARKS.md](T
 </p>
 
 <p align="center">
-  <strong>IntroLee is part of <a href="https://www.devweekends.com/dwosi">DWOSI</a>, the Dev Weekends Open Source Initiative.</strong><br>
+  <strong>Introlee is part of <a href="https://www.devweekends.com/dwosi">DWOSI</a>, the Dev Weekends Open Source Initiative.</strong><br>
   DWOSI is an initiative of <a href="https://devweekends.com/">Dev Weekends</a>. Free and open to every contributor.
 </p>
 

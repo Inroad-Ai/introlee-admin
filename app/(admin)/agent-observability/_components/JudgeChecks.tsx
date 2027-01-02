@@ -17,7 +17,7 @@ function text(value: unknown): string | null {
   return typeof value === "string" && value.trim() ? value : null;
 }
 
-/** What the judge model said about one Ask IntroLee turn: each question with its
+/** What the judge model said about one Ask Introlee turn: each question with its
  * reason, and the fix it suggests. Nothing for evals that have no judge. */
 export function JudgeChecks({ got }: { got: unknown }) {
   if (!isRecord(got)) return null;

@@ -39,7 +39,7 @@ Components never import the API client or read the session token.
 
 An admin with `evals.run` can start an evaluation from
 `/agent-observability/evals`: one to four judge models, how many recent Ask
-IntroLee turns, and from how far back. Reading the turns, scoring and the PDF are
+Introlee turns, and from how far back. Reading the turns, scoring and the PDF are
 done by the services behind the admin API.
 
 - **API keys.** A key stays in its own input, which has no `name`, and goes to

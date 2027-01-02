@@ -30,7 +30,7 @@ export default async function CompaniesPage({
       <>
         <PageHeader
           title="Companies"
-          description="Companies IntroLee knows about and who they affect."
+          description="Companies Introlee knows about and who they affect."
         />
         <div className="space-y-6">
           <PeerNotice peers={[data.peer]} />

@@ -37,7 +37,7 @@ export default async function ExplorePage({
             <Panel
               flush
               title="Industries"
-              description="Published copies currently available in IntroLee."
+              description="Published copies currently available in Introlee."
             >
               <FilterBar
                 pathname={PATH}
@@ -133,7 +133,7 @@ export default async function ExplorePage({
                   ["Version", `v${selected.version}`],
                   ["Companies", count(selected.companies)],
                   ["Published", <When key="published" at={selected.published_at} />],
-                  ["Synced to IntroLee", <When key="copied" at={selected.copied_at} />],
+                  ["Synced to Introlee", <When key="copied" at={selected.copied_at} />],
                 ]}
               />
             ) : (

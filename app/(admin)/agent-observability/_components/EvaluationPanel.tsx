@@ -18,7 +18,7 @@ export async function EvaluationPanel({ token }: { token: string }) {
   return (
     <Panel
       title="Run an evaluation"
-      description="A model you choose reads recent Ask IntroLee turns and scores each one."
+      description="A model you choose reads recent Ask Introlee turns and scores each one."
     >
       {can(admin.permissions, "evals.run") ? (
         <Start token={token} />
