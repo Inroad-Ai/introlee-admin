@@ -5,7 +5,7 @@ import { PeopleTable } from "@/app/(admin)/agent-observability/_components/Peopl
 import { SectionTabs } from "@/app/(admin)/agent-observability/_components/SectionTabs";
 import { readError } from "@/app/(admin)/agent-observability/read-error";
 import { FilterBar } from "@/components/composed/FilterBar";
-import { EmptyReadState } from "@/components/composed/ReadState";
+import { EmptyReadState, PanelUnavailable } from "@/components/composed/ReadState";
 import { Field } from "@/components/ui/Field";
 import { Input } from "@/components/ui/Input";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -13,6 +13,7 @@ import { Panel } from "@/components/ui/Panel";
 import { getAgentPeople, getAgentUsage } from "@/app/(admin)/agent-observability/_lib/api";
 import { last30Days } from "@/app/(admin)/agent-observability/_lib/range";
 import { getAdminSessionToken } from "@/lib/auth/session";
+import { AdminApiError } from "@/lib/api/admin";
 
 const PATH = "/agent-observability";
 
@@ -27,7 +28,10 @@ export default async function AgentPeoplePage({
   try {
     const [people, byKind] = await Promise.all([
       getAgentPeople(token, search.person),
-      getAgentUsage(token, "kind", last30Days()),
+      getAgentUsage(token, "kind", last30Days()).catch((error: unknown) => {
+        if (error instanceof AdminApiError && [502, 503, 504].includes(error.status)) return null;
+        throw error;
+      }),
     ]);
     const filtered = Boolean(search.person?.trim());
     return (
@@ -38,7 +42,11 @@ export default async function AgentPeoplePage({
         />
         <div className="space-y-6">
           <SectionTabs active={PATH} />
-          <HealthStats usage={byKind} label="Last 30 days" />
+          {byKind ? (
+            <HealthStats usage={byKind} label="Last 30 days" />
+          ) : (
+            <PanelUnavailable service="Agent usage" />
+          )}
           <Panel flush title="People">
             <FilterBar pathname={PATH} search={search} labels={{ person: "Person" }}>
               <Field label="Person" className="min-w-56 flex-1">

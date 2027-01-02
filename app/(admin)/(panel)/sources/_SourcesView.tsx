@@ -20,17 +20,15 @@ export async function SourcesView({
   view = "sources",
 }: {
   searchParams: Promise<{ done?: string; error?: string }>;
-  view?: "sources" | "web" | "configuration" | "opportunities";
+  view?: "sources" | "configuration" | "opportunities";
 }) {
   const pathname = {
     sources: "/sources",
-    web: "/live-search",
     configuration: "/configuration",
     opportunities: "/opportunities",
   }[view];
   const heading = {
-    sources: ["Data sources", "Is every feed fresh and inside its quota?"],
-    web: ["Live search", "Are web providers working and how many credits are left?"],
+    sources: ["Data sources", "Is every source running and bringing in fresh data?"],
     configuration: ["Configuration", "How is each service set up? Read only."],
     opportunities: ["Opportunities", "Is matching producing good opportunities?"],
   }[view];

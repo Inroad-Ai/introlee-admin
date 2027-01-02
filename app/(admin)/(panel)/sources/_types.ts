@@ -1,4 +1,7 @@
 /** The API types these two peer answers as plain objects. */
+export type Reason = { code: string; text: string; n: number; last: string | null };
+export type RunReason = Reason & { provider: string; companies: string[] };
+
 export type Sourcing = {
   checked_at?: string | null;
   flags?: Record<string, boolean>;
@@ -42,9 +45,10 @@ export type Sourcing = {
     keys: number;
     keys_out_of_credits: number;
     keys_refused: number;
-    breaker_open: boolean;
+    breaker_open: boolean | null;
     answered_today: number;
   }[];
+  web_usage?: { day: string; name: string; answered: number }[];
   web_search_order?: string[];
   web_read_order?: string[];
   runs_7d?: {
@@ -56,8 +60,26 @@ export type Sourcing = {
     active: number;
     last_success: string | null;
     p50_seconds: number | null;
-    errors: { code: string | null; n: number; last: string | null }[];
+    errors: Reason[];
+    /** Source by source, for the work that reads companies. */
+    reasons?: RunReason[];
     statuses: Record<string, number>;
+  }[];
+  sources_7d?: {
+    key: string;
+    label: string;
+    group: string;
+    state: "on" | "off" | "not_scheduled";
+    schedule: string;
+    runs: number;
+    succeeded: number;
+    partial: number;
+    failed: number;
+    last_started_at: string | null;
+    last_status: string | null;
+    last_counts: Record<string, number>;
+    last_success_at: string | null;
+    reasons: Reason[];
   }[];
 };
 

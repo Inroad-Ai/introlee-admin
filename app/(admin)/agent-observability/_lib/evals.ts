@@ -60,6 +60,16 @@ export function providerLabel(provider: string): string {
 
 const PROBLEMS: Record<string, string> = {
   key_rejected: "The provider refused the API key.",
+  key_not_allowed:
+    "The provider knows this API key but refuses to run models with it. Use another key, or leave the key empty to use the saved one.",
+  key_leaked:
+    "The provider turned this API key off because it was found in public. Create a new key.",
+  project_denied:
+    "The provider has blocked the project this API key belongs to. Use a key from another project, or contact the provider.",
+  api_disabled:
+    "The model API is not turned on for this key's project. Turn it on with the provider, then try again.",
+  key_restricted:
+    "This API key is restricted and may not call this model API. Change its restrictions, or use another key.",
   no_credit: "The provider account has no credit left.",
   model_not_found: "The provider does not know this model, or this key cannot use it.",
   request_refused: "The provider refused the request for this model.",
